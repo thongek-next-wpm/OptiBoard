@@ -16,7 +16,7 @@ export function errorHandler(err, _req, res, _next) {
 
   if (err instanceof ZodError) {
     res.status(400).json({
-      error: 'Validation failed',
+      error: 'ข้อมูลที่กรอกไม่ถูกต้อง',
       details: err.errors.map((e) => ({
         path: e.path.join('.'),
         message: e.message,
@@ -27,15 +27,15 @@ export function errorHandler(err, _req, res, _next) {
 
   if (err && typeof err === 'object' && 'code' in err) {
     if (err.code === '23505' || (err.code === 'ERR_SQLITE_ERROR' && String(err.message).includes('UNIQUE'))) {
-      res.status(409).json({ error: 'Resource already exists', detail: err.detail || err.message });
+      res.status(409).json({ error: 'ข้อมูลรหัสหรือชื่อนี้มีอยู่ในระบบแล้ว', detail: err.detail || err.message });
       return;
     }
     if (err.code === '23503' || (err.code === 'ERR_SQLITE_ERROR' && String(err.message).includes('FOREIGN KEY'))) {
-      res.status(400).json({ error: 'Referenced resource not found', detail: err.detail || err.message });
+      res.status(400).json({ error: 'ไม่พบข้อมูลอ้างอิงที่ระบุ', detail: err.detail || err.message });
       return;
     }
   }
 
   console.error('Unhandled error:', err);
-  res.status(500).json({ error: 'Internal server error' });
+  res.status(500).json({ error: 'เกิดข้อผิดพลาดภายในระบบเซิร์ฟเวอร์' });
 }

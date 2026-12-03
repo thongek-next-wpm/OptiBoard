@@ -91,3 +91,17 @@ CREATE TABLE IF NOT EXISTS audit_logs (
   payload TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS device_sessions (
+  id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(4))) || '-' || lower(hex(randomblob(2))) || '-4' || substr(lower(hex(randomblob(2))),2) || '-' || substr('89ab',abs(random()) % 4 + 1, 1) || substr(lower(hex(randomblob(2))),2) || '-' || lower(hex(randomblob(6)))),
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ip_address TEXT NOT NULL,
+  device_info TEXT NOT NULL,
+  timezone TEXT,
+  latitude REAL,
+  longitude REAL,
+  accuracy_meters REAL,
+  location_note TEXT,
+  last_seen_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, device_info)
+);

@@ -1,0 +1,336 @@
+{
+  "version": "1.0",
+  "createdAt": "2026-12-03T12:23:29.687Z",
+  "note": "สำรองข้อมูลอัตโนมัติประจำวัน",
+  "counts": {
+    "departments": 4,
+    "users": 4,
+    "kpis": 4,
+    "kpiTargets": 8,
+    "kpiActuals": 8,
+    "actionPlans": 0,
+    "auditLogs": 0
+  },
+  "tables": {
+    "departments": [
+      {
+        "id": "11111111-1111-1111-1111-111111111111",
+        "code": "CORP",
+        "name": "ฝ่ายบริหารองค์กร",
+        "parent_id": null,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "22222222-2222-2222-2222-222222222222",
+        "code": "SALES",
+        "name": "ฝ่ายขายและรายได้",
+        "parent_id": "11111111-1111-1111-1111-111111111111",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "33333333-3333-3333-3333-333333333333",
+        "code": "OPS",
+        "name": "ฝ่ายปฏิบัติการและจัดส่ง",
+        "parent_id": "11111111-1111-1111-1111-111111111111",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "44444444-4444-4444-4444-444444444444",
+        "code": "FIN",
+        "name": "ฝ่ายการเงินและบัญชี",
+        "parent_id": "11111111-1111-1111-1111-111111111111",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      }
+    ],
+    "users": [
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "username": "EMP001",
+        "password_hash": "$2a$10$KftyT3R09cQe/nFCDl41IOFffLYDX1u4A2oBpsW.tHzrS6Hp0u1Ka",
+        "full_name": "สมชาย วงศ์บริหาร",
+        "role": "executive",
+        "department_id": "11111111-1111-1111-1111-111111111111",
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2",
+        "username": "EMP002",
+        "password_hash": "$2a$10$KftyT3R09cQe/nFCDl41IOFffLYDX1u4A2oBpsW.tHzrS6Hp0u1Ka",
+        "full_name": "นารี พัฒนาการขาย",
+        "role": "manager",
+        "department_id": "22222222-2222-2222-2222-222222222222",
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "username": "EMP003",
+        "password_hash": "$2a$10$KftyT3R09cQe/nFCDl41IOFffLYDX1u4A2oBpsW.tHzrS6Hp0u1Ka",
+        "full_name": "กิตติพงศ์ วิเคราะห์ข้อมูล",
+        "role": "analyst",
+        "department_id": "11111111-1111-1111-1111-111111111111",
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa0",
+        "username": "admin",
+        "password_hash": "$2a$10$RJpuvHCm/Xsx91UHVixXbuO/aNCzjZVWXlEBGazIQ2qNqC1pYqw1a",
+        "full_name": "ผู้ดูแลระบบหลัก",
+        "role": "admin",
+        "department_id": "11111111-1111-1111-1111-111111111111",
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      }
+    ],
+    "kpis": [
+      {
+        "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "code": "REV-MRR",
+        "name": "รายได้ประจำรายเดือน",
+        "description": "Total monthly recurring revenue across all active subscriptions",
+        "unit": "บาท",
+        "direction": "higher_is_better",
+        "frequency": "monthly",
+        "weight": 3,
+        "green_threshold": 100,
+        "amber_threshold": 85,
+        "department_id": "22222222-2222-2222-2222-222222222222",
+        "owner_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2",
+        "parent_kpi_id": null,
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "code": "CUST-CHURN",
+        "name": "อัตราการยกเลิกสัญญาของลูกค้า",
+        "description": "Percentage of customers cancelling within the month",
+        "unit": "%",
+        "direction": "lower_is_better",
+        "frequency": "monthly",
+        "weight": 2,
+        "green_threshold": 100,
+        "amber_threshold": 80,
+        "department_id": "22222222-2222-2222-2222-222222222222",
+        "owner_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2",
+        "parent_kpi_id": null,
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3",
+        "code": "OPS-SLA",
+        "name": "อัตราจัดส่งสินค้าตรงเวลาตามเกณฑ์",
+        "description": "Percentage of orders delivered within SLA target",
+        "unit": "%",
+        "direction": "higher_is_better",
+        "frequency": "monthly",
+        "weight": 2,
+        "green_threshold": 100,
+        "amber_threshold": 90,
+        "department_id": "33333333-3333-3333-3333-333333333333",
+        "owner_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "parent_kpi_id": null,
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4",
+        "code": "FIN-MARGIN",
+        "name": "อัตรากำไรสุทธิ",
+        "description": "Net profit as a percentage of total revenue",
+        "unit": "%",
+        "direction": "higher_is_better",
+        "frequency": "monthly",
+        "weight": 3,
+        "green_threshold": 100,
+        "amber_threshold": 85,
+        "department_id": "44444444-4444-4444-4444-444444444444",
+        "owner_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "parent_kpi_id": null,
+        "is_active": 1,
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      }
+    ],
+    "kpi_targets": [
+      {
+        "id": "e1d782f6-94ff-4f21-ade7-9cdf98cb7065",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "period_key": "2026-10",
+        "target_value": 5000000,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "01a6d722-8416-4662-a3af-538414433e08",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "period_key": "2026-11",
+        "target_value": 5200000,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "2c22fc4f-78d4-4e72-9216-7c8615de4b3b",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "period_key": "2026-12",
+        "target_value": 5500000,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "3085b604-d685-435b-9045-584c1f7450f1",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "period_key": "2026-10",
+        "target_value": 2.5,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "27f371f1-371f-4920-a57e-572f0b8df957",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "period_key": "2026-11",
+        "target_value": 2.5,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "838346b2-1aeb-452c-bd2e-25299a442ce7",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "period_key": "2026-12",
+        "target_value": 2,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "6f9fbb69-b09c-4e46-9cd0-fa76fbbd4e19",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3",
+        "period_key": "2026-12",
+        "target_value": 98,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "9c3bec8f-e61f-4d52-a6a2-cde3bf97ae52",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4",
+        "period_key": "2026-12",
+        "target_value": 22,
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1",
+        "created_at": "2026-12-02 08:20:11",
+        "updated_at": "2026-12-02 08:20:11"
+      }
+    ],
+    "kpi_actuals": [
+      {
+        "id": "045e47e0-ea66-4b25-9ad8-cf94a945b718",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "period_key": "2026-10",
+        "actual_value": 5120000,
+        "source": "erp_sync",
+        "note": "ยอดต้นไตรมาส 4 เติบโตตามเป้า",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "c7e1380c-15ec-4135-9992-c127151f0b53",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "period_key": "2026-11",
+        "actual_value": 4980000,
+        "source": "erp_sync",
+        "note": "ชะลอตัวจากการเลื่อนต่อสัญญาองค์กร",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "b7eedbb1-d918-4aa8-84d8-84711162f6ff",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1",
+        "period_key": "2026-12",
+        "actual_value": 5610000,
+        "source": "erp_sync",
+        "note": "ปิดดีลลูกค้ารายใหญ่ช่วงสิ้นปีสำเร็จ",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "b5b12efe-a519-43e1-bf53-83f9de9bec09",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "period_key": "2026-10",
+        "actual_value": 2.2,
+        "source": "crm_sync",
+        "note": "อยู่ในเกณฑ์ปกติ",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "7a057d3f-7a69-46ec-852f-fa1ed3f08ca5",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "period_key": "2026-11",
+        "actual_value": 2.9,
+        "source": "crm_sync",
+        "note": "ลูกค้ารายย่อยยกเลิกเพิ่มขึ้น",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "66778bfe-15cf-408f-abb8-d8f555b31fba",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2",
+        "period_key": "2026-12",
+        "actual_value": 2.4,
+        "source": "crm_sync",
+        "note": "ดีขึ้นหลังจัดแคมเปญดูแลลูกค้า",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "2be02883-6c07-4801-8494-c1ddccff37b7",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3",
+        "period_key": "2026-12",
+        "actual_value": 94.5,
+        "source": "ops_db",
+        "note": "ขนส่งหนาแน่นช่วงเทศกาลปลายปี",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      },
+      {
+        "id": "06fc3dfc-b818-4fce-9adb-81a297baa110",
+        "kpi_id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4",
+        "period_key": "2026-12",
+        "actual_value": 23.4,
+        "source": "erp_sync",
+        "note": "ควบคุมต้นทุนการดำเนินงานได้ดีขึ้น",
+        "recorded_at": "2026-12-02 08:20:11",
+        "created_by": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3",
+        "created_at": "2026-12-02 08:20:11"
+      }
+    ],
+    "kpi_action_plans": [],
+    "audit_logs": []
+  }
+}

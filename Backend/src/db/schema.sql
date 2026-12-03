@@ -105,3 +105,18 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 CREATE INDEX IF NOT EXISTS idx_audit_logs_entity
   ON audit_logs (entity_type, entity_id, created_at DESC);
+
+-- 8. Device & Location Sessions
+CREATE TABLE IF NOT EXISTS device_sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  ip_address VARCHAR(100) NOT NULL,
+  device_info VARCHAR(200) NOT NULL,
+  timezone VARCHAR(80),
+  latitude NUMERIC(10,6),
+  longitude NUMERIC(10,6),
+  accuracy_meters NUMERIC(10,2),
+  location_note VARCHAR(200),
+  last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, device_info)
+);

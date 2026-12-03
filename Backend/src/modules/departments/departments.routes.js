@@ -9,12 +9,12 @@ export const departmentsRouter = Router();
 const createDepartmentSchema = z.object({
   code: z.string().min(2).max(32),
   name: z.string().min(2).max(120),
-  parentId: z.string().uuid().nullable().optional(),
+  parentId: z.string().min(1).nullable().optional(),
 });
 
 const updateDepartmentSchema = z.object({
   name: z.string().min(2).max(120).optional(),
-  parentId: z.string().uuid().nullable().optional(),
+  parentId: z.string().min(1).nullable().optional(),
 });
 
 departmentsRouter.use(authenticate);

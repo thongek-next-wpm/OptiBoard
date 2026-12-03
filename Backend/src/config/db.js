@@ -36,9 +36,9 @@ function initSqlite() {
         'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa0',
         'admin',
         adminHash,
-        'System Admin',
+        'ผู้ดูแลระบบหลัก',
         'admin',
-        '11111111-1111-1111-1111-111111111111'
+        '55555555-5555-5555-5555-555555555555'
       );
     console.log(`SQLite initialized & seeded at ${dbPath}`);
   }

@@ -11,6 +11,9 @@
     "db:seed": "node src/db/migrate.js --seed",
     "test": "node --test tests/*.test.js"
   },
+  "nodemonConfig": {
+    "ignore": ["backups/*", "*.db", "*.db-*", "tests/*"]
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",

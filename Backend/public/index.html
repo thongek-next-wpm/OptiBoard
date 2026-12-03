@@ -3,92 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OptiBoard — Backoffice & Executive KPI</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <title>OptiBoard — ระบบจัดการหลังบ้านและติดตามผลเป้าหมาย</title>
+  <link rel="stylesheet" href="/admin/styles.css?v=20261203g" />
 </head>
 <body>
-  <!-- Login View -->
+  <!-- หน้าเข้าสู่ระบบ -->
   <section id="login-view" class="login-wrapper">
     <div class="login-card">
       <div class="brand">
         <span class="brand-dot"></span>
         <h1>OptiBoard</h1>
       </div>
-      <p class="subtitle">ระบบภายในบริษัท — Executive Dashboard & KPI</p>
+      <p class="subtitle">ระบบภายในบริษัท — ติดตามผลเป้าหมายและตัวชี้วัดองค์กร</p>
       <form id="login-form" class="stack">
         <label>
           ชื่อผู้ใช้ หรือ รหัสพนักงาน
-          <input type="text" id="login-username" placeholder="เช่น admin หรือ EMP001" required />
+          <input type="text" id="login-username" placeholder="เช่น admin หรือ EMP001" autocomplete="username" required />
         </label>
         <label>
           รหัสผ่าน
-          <input type="password" id="login-password" placeholder="กรอกรหัสผ่าน" required />
+          <input type="password" id="login-password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" required />
         </label>
         <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
         <p id="login-error" class="error-text" hidden></p>
       </form>
       <div class="hint-box">
-        <strong>สำหรับฝ่าย IT และผู้ดูแลระบบ:</strong><br />
-        • ใช้รหัสพนักงานหรือบัญชีที่ได้รับจากฝ่าย IT ในการเข้าสู่ระบบ<br />
-        • การเพิ่มผู้ใช้ใหม่ กำหนดสิทธิ์ (RBAC) หรือรีเซ็ตรหัสผ่าน ดำเนินการผ่านเมนู <em>แผนก &amp; ผู้ใช้งาน</em> โดยผู้ดูแลระบบ (Admin) เท่านั้น<br />
-        • หากลืมรหัสผ่านหรือพบปัญหาการเข้าใช้งาน กรุณาติดต่อฝ่าย IT / System Admin
+        <strong>คำแนะนำสำหรับผู้ดูแลระบบและฝ่ายไอที:</strong><br />
+        • ใช้รหัสพนักงานหรือบัญชีที่ได้รับจากฝ่ายไอทีในการเข้าสู่ระบบ<br />
+        • การเพิ่มผู้ใช้ใหม่ กำหนดสิทธิ์ ระงับบัญชี หรือรีเซ็ตรหัสผ่าน ดำเนินการผ่านเมนู <em>แผนกและสิทธิ์ผู้ใช้งาน</em> โดยผู้ดูแลระบบเท่านั้น<br />
+        • หากลืมรหัสผ่านหรือพบปัญหาการเข้าใช้งาน กรุณาติดต่อผู้ดูแลระบบของบริษัท<br /><br />
+        <a href="/" style="color:#60a5fa;text-decoration:none;font-weight:600">← กลับไปหน้ากระดานเป้าหมายองค์กร (หน้าบ้าน)</a>
       </div>
     </div>
   </section>
 
-  <!-- App Shell -->
+  <!-- โครงสร้างหลักของระบบ -->
   <div id="app-view" class="app-shell" hidden>
     <aside class="sidebar">
       <div class="brand">
         <span class="brand-dot"></span>
-        <h2>OptiBoard</h2>
+        <div>
+          <h2>OptiBoard</h2>
+          <span class="brand-sub">ระบบจัดการและวิเคราะห์เป้าหมาย</span>
+        </div>
       </div>
+
       <nav class="nav-menu">
-        <button class="nav-item active" data-tab="overview">Executive Overview</button>
-        <button class="nav-item" data-tab="kpis">จัดการ KPI & เป้าหมาย</button>
-        <button class="nav-item" data-tab="org">แผนก & ผู้ใช้งาน</button>
-        <button class="nav-item" data-tab="system">สถานะระบบ & Audit Logs</button>
+        <div class="nav-group-label">ติดตามผลและตัวชี้วัด</div>
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-dot"></span>
+          <span>ภาพรวมผู้บริหาร</span>
+        </button>
+        <button class="nav-item" data-tab="kpis">
+          <span class="nav-dot"></span>
+          <span>จัดการตัวชี้วัดและข้อมูล</span>
+        </button>
+        <button class="nav-item" data-tab="actions">
+          <span class="nav-dot"></span>
+          <span>แผนแก้ไขงานหลุดเป้า</span>
+        </button>
+
+        <div class="nav-group-label nav-group-spaced">การจัดการระบบหลังบ้าน</div>
+        <button class="nav-item" data-tab="org">
+          <span class="nav-dot"></span>
+          <span>แผนกและสิทธิ์ผู้ใช้งาน</span>
+        </button>
+        <button class="nav-item" data-tab="backup">
+          <span class="nav-dot"></span>
+          <span>สำรองและกู้คืนข้อมูล</span>
+        </button>
+        <button class="nav-item" data-tab="system">
+          <span class="nav-dot"></span>
+          <span>สถานะระบบและตำแหน่งเครื่อง</span>
+        </button>
       </nav>
+
       <div class="sidebar-footer">
         <div id="user-badge" class="user-badge"></div>
-        <button id="logout-btn" class="btn btn-ghost">ออกจากระบบ</button>
+        <a href="/" class="btn btn-ghost btn-sm" style="text-align:center;text-decoration:none">← เปิดหน้าบ้านองค์กร</a>
+        <button id="open-change-pw-btn" class="btn btn-ghost btn-sm">เปลี่ยนรหัสผ่านของฉัน</button>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">ออกจากระบบ</button>
       </div>
     </aside>
 
     <main class="main-content">
       <div id="toast" class="toast" hidden></div>
 
-      <!-- Tab 1: Executive Overview -->
+      <!-- แท็บ 1: ภาพรวมผู้บริหาร -->
       <section id="tab-overview" class="tab-panel active">
         <header class="page-header">
           <div>
-            <h2>Executive Overview</h2>
-            <p class="muted">ติดตามผลเป้าหมายและสถานะ KPI ภาพรวมองค์กร</p>
+            <h2>ภาพรวมผู้บริหาร</h2>
+            <p class="muted">ติดตามผลเป้าหมาย คะแนนถ่วงน้ำหนักรายแผนก และสถานะตัวชี้วัดภาพรวมของบริษัท</p>
           </div>
           <div class="filters">
+            <span id="overview-live-status" class="live-pill">
+              <span class="live-dot"></span>
+              <span id="overview-live-text">อัปเดตอัตโนมัติ</span>
+            </span>
             <input type="month" id="filter-period" value="2026-12" />
             <select id="filter-department">
               <option value="">ทุกแผนก</option>
             </select>
-            <button id="refresh-overview-btn" class="btn btn-primary">โหลดข้อมูล</button>
+            <button id="export-overview-csv-btn" class="btn btn-ghost">ส่งออกไฟล์ CSV</button>
           </div>
         </header>
 
         <div class="stats-grid" id="overview-stats"></div>
 
         <div class="card">
-          <h3>KPI Scorecards</h3>
+          <h3>สรุปผลงานแยกตามแผนก</h3>
+          <div class="dept-grid" id="dept-breakdown"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>ตารางสรุปผลตัวชี้วัดทั้งหมด</h3>
+            <span class="muted text-sm" id="overview-period-label"></span>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>รหัส</th>
-                  <th>ตัวชี้วัด (KPI)</th>
+                  <th>ชื่อตัวชี้วัด</th>
                   <th>แผนก</th>
-                  <th>เป้าหมาย (Target)</th>
-                  <th>ผลงานจริง (Actual)</th>
-                  <th>% Achievement</th>
+                  <th>เป้าหมาย</th>
+                  <th>ผลงานจริง</th>
+                  <th>ส่วนต่าง</th>
+                  <th>ผลสำเร็จ (%)</th>
                   <th>สถานะ</th>
+                  <th>การดำเนินการ</th>
                 </tr>
               </thead>
               <tbody id="scorecards-body"></tbody>
@@ -97,69 +142,124 @@
         </div>
       </section>
 
-      <!-- Tab 2: KPI & Target Management -->
+      <!-- แท็บ 2: จัดการตัวชี้วัดและนำเข้าข้อมูล -->
       <section id="tab-kpis" class="tab-panel">
         <header class="page-header">
           <div>
-            <h2>จัดการ KPI & เป้าหมาย</h2>
-            <p class="muted">สร้างตัวชี้วัด กำหนด Target และบันทึกผล Actual</p>
+            <h2>จัดการตัวชี้วัดและนำเข้าข้อมูล</h2>
+            <p class="muted">สร้างหรือแก้ไขตัวชี้วัด กำหนดเกณฑ์สี ตั้งเป้าหมาย บันทึกผลงานจริง และนำเข้าไฟล์ข้อมูล</p>
           </div>
         </header>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <div class="card">
-            <h3>สร้าง KPI ใหม่</h3>
+            <h3>1. สร้างตัวชี้วัดใหม่</h3>
             <form id="create-kpi-form" class="stack">
-              <input type="text" id="kpi-code" placeholder="รหัส เช่น REV-ARR" required />
-              <input type="text" id="kpi-name" placeholder="ชื่อตัวชี้วัด" required />
               <div class="row">
-                <input type="text" id="kpi-unit" placeholder="หน่วย (%, THB)" value="%" required />
-                <input type="number" id="kpi-weight" placeholder="น้ำหนัก" value="1" step="0.5" min="0" required />
+                <input type="text" id="kpi-code" placeholder="รหัส เช่น REV-ARR" required />
+                <input type="text" id="kpi-unit" placeholder="หน่วย (%, บาท, วัน)" value="%" required />
               </div>
-              <select id="kpi-direction">
-                <option value="higher_is_better">ยิ่งมากยิ่งดี</option>
-                <option value="lower_is_better">ยิ่งน้อยยิ่งดี</option>
-              </select>
+              <input type="text" id="kpi-name" placeholder="ชื่อตัวชี้วัด เช่น รายได้ต่อเนื่องรายปี" required />
+              <div class="row">
+                <select id="kpi-direction">
+                  <option value="higher_is_better">ค่ายิ่งมากยิ่งดี</option>
+                  <option value="lower_is_better">ค่ายิ่งน้อยยิ่งดี</option>
+                </select>
+                <select id="kpi-frequency">
+                  <option value="monthly">รายเดือน</option>
+                  <option value="quarterly">รายไตรมาส</option>
+                  <option value="yearly">รายปี</option>
+                  <option value="daily">รายวัน</option>
+                </select>
+              </div>
+              <div class="row">
+                <label class="field-inline">น้ำหนักความสำคัญ
+                  <input type="number" id="kpi-weight" value="1" step="0.5" min="0" required />
+                </label>
+                <label class="field-inline">เกณฑ์ผ่านเป้า / สีเขียว (%)
+                  <input type="number" id="kpi-green" value="100" step="1" required />
+                </label>
+                <label class="field-inline">เกณฑ์เฝ้าระวัง / สีเหลือง (%)
+                  <input type="number" id="kpi-amber" value="80" step="1" required />
+                </label>
+              </div>
               <select id="kpi-dept">
-                <option value="">-- เลือกแผนก --</option>
+                <option value="">-- เลือกแผนกที่รับผิดชอบ --</option>
               </select>
-              <button type="submit" class="btn btn-primary">สร้าง KPI</button>
+              <button type="submit" class="btn btn-primary">สร้างตัวชี้วัด</button>
             </form>
           </div>
 
-          <div class="card">
-            <h3>กำหนด Target รายรอบ</h3>
-            <form id="upsert-target-form" class="stack">
-              <select id="target-kpi-id" required></select>
-              <input type="month" id="target-period" value="2026-12" required />
-              <input type="number" id="target-value" placeholder="ค่าเป้าหมาย" step="any" required />
-              <button type="submit" class="btn btn-primary">บันทึก Target</button>
-            </form>
-          </div>
+          <div class="stack">
+            <div class="card no-mb">
+              <h3>2. กำหนดค่าเป้าหมายรายรอบ</h3>
+              <form id="upsert-target-form" class="stack">
+                <select id="target-kpi-id" required></select>
+                <div class="row">
+                  <input type="month" id="target-period" value="2026-12" required />
+                  <input type="number" id="target-value" placeholder="ระบุค่าเป้าหมาย" step="any" required />
+                </div>
+                <button type="submit" class="btn btn-primary">บันทึกค่าเป้าหมาย</button>
+              </form>
+            </div>
 
-          <div class="card">
-            <h3>บันทึกผล Actual</h3>
-            <form id="record-actual-form" class="stack">
-              <select id="actual-kpi-id" required></select>
-              <input type="month" id="actual-period" value="2026-12" required />
-              <input type="number" id="actual-value" placeholder="ค่าผลงานจริง" step="any" required />
-              <input type="text" id="actual-note" placeholder="หมายเหตุ (ถ้ามี)" />
-              <button type="submit" class="btn btn-primary">บันทึก Actual</button>
-            </form>
+            <div class="card no-mb">
+              <h3>3. บันทึกผลงานจริงรายตัว</h3>
+              <form id="record-actual-form" class="stack">
+                <select id="actual-kpi-id" required></select>
+                <div class="row">
+                  <input type="month" id="actual-period" value="2026-12" required />
+                  <input type="number" id="actual-value" placeholder="ระบุค่าผลงานจริง" step="any" required />
+                </div>
+                <input type="text" id="actual-note" placeholder="หมายเหตุ หรือแหล่งที่มาข้อมูล (ถ้ามี)" />
+                <button type="submit" class="btn btn-primary">บันทึกผลงานจริง</button>
+              </form>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <h3>รายการ KPI ทั้งหมด</h3>
+          <div class="card-header-row">
+            <div>
+              <h3>4. นำเข้าข้อมูลผลงานจริงแบบกลุ่ม (ไฟล์ CSV)</h3>
+              <p class="muted text-sm">เลือกไฟล์ .csv หรือวางข้อมูลรูปแบบ <code>รหัสตัวชี้วัด,รอบเวลา,ค่าผลงานจริง,หมายเหตุ</code> (บรรทัดละ 1 รายการ)</p>
+            </div>
+            <div class="row">
+              <input type="file" id="csv-file-input" accept=".csv,.txt" class="file-input" />
+              <button type="button" id="fill-sample-csv-btn" class="btn btn-ghost btn-sm">วางข้อมูลตัวอย่าง</button>
+            </div>
+          </div>
+          <form id="bulk-import-form" class="stack mt-sm">
+            <textarea id="bulk-csv-text" rows="4" placeholder="REV-MRR,2026-12,5750000,อัปเดตยอดปิดปี&#10;OPS-SLA,2026-12,97.2,ปรับปรุงขนส่งแล้ว"></textarea>
+            <div class="row justify-between">
+              <span id="import-result-msg" class="muted text-sm"></span>
+              <button type="submit" class="btn btn-primary">นำเข้าข้อมูลทั้งหมด</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>รายการตัวชี้วัดทั้งหมด</h3>
+            <div class="filters">
+              <input type="text" id="search-kpi-input" placeholder="ค้นหารหัส หรือชื่อตัวชี้วัด..." class="input-sm" />
+              <label class="checkbox-label">
+                <input type="checkbox" id="show-inactive-kpis" />
+                แสดงรายการที่ปิดใช้งานแล้ว
+              </label>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>รหัส</th>
-                  <th>ชื่อ KPI</th>
+                  <th>ชื่อตัวชี้วัด (หน่วย)</th>
                   <th>แผนก</th>
-                  <th>ทิศทาง</th>
+                  <th>ทิศทาง / ความถี่</th>
                   <th>น้ำหนัก</th>
+                  <th>เกณฑ์ เขียว / เหลือง</th>
+                  <th>สถานะ</th>
                   <th>จัดการ</th>
                 </tr>
               </thead>
@@ -169,60 +269,151 @@
         </div>
       </section>
 
-      <!-- Tab 3: Departments & Users -->
+      <!-- แท็บ 3: แผนแก้ไขงานหลุดเป้า -->
+      <section id="tab-actions" class="tab-panel">
+        <header class="page-header">
+          <div>
+            <h2>แผนแก้ไขงานหลุดเป้า</h2>
+            <p class="muted">บันทึกสาเหตุของปัญหาและติดตามความคืบหน้าการแก้ไขตัวชี้วัดที่อยู่ในเกณฑ์เฝ้าระวังหรือต่ำกว่าเกณฑ์</p>
+          </div>
+          <div class="filters">
+            <select id="filter-action-status">
+              <option value="">ทุกสถานะ</option>
+              <option value="open">รอดำเนินการ</option>
+              <option value="in_progress">กำลังแก้ไข</option>
+              <option value="resolved">แก้ไขเสร็จสิ้น</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="grid-action-layout">
+          <div class="card">
+            <h3>เปิดแผนแก้ไขใหม่</h3>
+            <form id="create-action-form" class="stack">
+              <label>เลือกตัวชี้วัด
+                <select id="action-kpi-id" required></select>
+              </label>
+              <div class="row">
+                <label class="field-inline">รอบเวลา
+                  <input type="month" id="action-period" value="2026-12" required />
+                </label>
+                <label class="field-inline">กำหนดเสร็จ
+                  <input type="date" id="action-due-date" />
+                </label>
+              </div>
+              <input type="text" id="action-title" placeholder="หัวข้อปัญหา เช่น อัตราจัดส่งล่าช้าช่วงปลายปี" required />
+              <textarea id="action-root-cause" rows="2" placeholder="สาเหตุหลักของปัญหา เช่น ปริมาณคำสั่งซื้อเกินกำลังรถขนส่ง"></textarea>
+              <textarea id="action-detail" rows="3" placeholder="แนวทางแก้ไข เช่น เพิ่มบริษัทขนส่งสำรอง 2 ราย" required></textarea>
+              <button type="submit" class="btn btn-primary">บันทึกแผนแก้ไข</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>รายการติดตามแผนแก้ไขทั้งหมด</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ตัวชี้วัด / รอบ</th>
+                    <th>หัวข้อและแนวทางแก้ไข</th>
+                    <th>ผู้รับผิดชอบ</th>
+                    <th>กำหนดเสร็จ</th>
+                    <th>สถานะ</th>
+                    <th>อัปเดตสถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="actions-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- แท็บ 4: แผนกและสิทธิ์ผู้ใช้งาน -->
       <section id="tab-org" class="tab-panel">
         <header class="page-header">
           <div>
-            <h2>แผนก & ผู้ใช้งาน</h2>
-            <p class="muted">จัดการโครงสร้างองค์กรและสิทธิ์การเข้าถึง (RBAC)</p>
+            <h2>แผนกและสิทธิ์ผู้ใช้งาน</h2>
+            <p class="muted">จัดการโครงสร้างหน่วยงานและกำหนดบทบาทสิทธิ์การเข้าใช้งานของพนักงานภายในบริษัท</p>
           </div>
         </header>
 
         <div class="grid-2">
           <div class="card">
-            <h3>เพิ่มแผนกใหม่</h3>
+            <h3>จัดการโครงสร้างแผนก</h3>
             <form id="create-dept-form" class="stack">
-              <input type="text" id="dept-code" placeholder="รหัสแผนก เช่น MKT" required />
-              <input type="text" id="dept-name" placeholder="ชื่อแผนก" required />
+              <div class="row">
+                <input type="text" id="dept-code" placeholder="รหัสแผนก เช่น MKT" required />
+                <input type="text" id="dept-name" placeholder="ชื่อแผนก เช่น ฝ่ายการตลาด" required />
+              </div>
+              <select id="dept-parent">
+                <option value="">-- ไม่มีแผนกต้นสังกัด (ระดับบนสุด) --</option>
+              </select>
               <button type="submit" class="btn btn-primary">เพิ่มแผนก</button>
             </form>
-            <h4 class="mt">รายชื่อแผนก</h4>
-            <ul id="departments-list" class="simple-list"></ul>
+
+            <h4 class="mt">โครงสร้างแผนกปัจจุบัน</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>รหัส</th>
+                    <th>ชื่อแผนก</th>
+                    <th>สังกัดภายใต้</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="departments-body"></tbody>
+              </table>
+            </div>
           </div>
 
           <div class="card">
-            <h3>สร้างผู้ใช้งานใหม่ (เฉพาะ Admin)</h3>
+            <h3>สร้างบัญชีพนักงานใหม่ (เฉพาะผู้ดูแลระบบ)</h3>
             <form id="create-user-form" class="stack">
-              <input type="text" id="user-fullname" placeholder="ชื่อ-นามสกุล" required />
-              <input type="text" id="user-username" placeholder="ชื่อผู้ใช้ หรือ รหัสพนักงาน (เช่น EMP004)" required />
-              <input type="password" id="user-password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัว)" required />
+              <input type="text" id="user-fullname" placeholder="ชื่อ-นามสกุล พนักงาน" required />
+              <input type="text" id="user-username" placeholder="รหัสพนักงาน หรือ ชื่อผู้ใช้ (เช่น EMP004)" required />
+              <input type="password" id="user-password" placeholder="รหัสผ่านเริ่มต้น (อย่างน้อย 8 ตัวอักษร)" minlength="8" required />
               <div class="row">
                 <select id="user-role">
-                  <option value="analyst">Analyst</option>
-                  <option value="manager">Manager</option>
-                  <option value="executive">Executive</option>
-                  <option value="admin">Admin</option>
+                  <option value="analyst">ผู้วิเคราะห์ข้อมูล</option>
+                  <option value="manager">หัวหน้าแผนก</option>
+                  <option value="executive">ผู้บริหาร</option>
+                  <option value="admin">ผู้ดูแลระบบ</option>
                 </select>
                 <select id="user-dept">
-                  <option value="">-- แผนก --</option>
+                  <option value="">-- เลือกแผนกสังกัด --</option>
                 </select>
               </div>
-              <button type="submit" class="btn btn-primary">สร้างผู้ใช้</button>
+              <button type="submit" class="btn btn-primary">สร้างบัญชีผู้ใช้งาน</button>
             </form>
           </div>
         </div>
 
         <div class="card">
-          <h3>รายชื่อผู้ใช้งาน</h3>
+          <div class="card-header-row">
+            <h3>รายชื่อผู้ใช้งานและการจัดการสิทธิ์</h3>
+            <div class="filters">
+              <input type="text" id="search-user-input" placeholder="ค้นหาชื่อ หรือรหัสพนักงาน..." class="input-sm" />
+              <select id="filter-user-role" class="input-sm">
+                <option value="">ทุกบทบาท</option>
+                <option value="admin">ผู้ดูแลระบบ</option>
+                <option value="executive">ผู้บริหาร</option>
+                <option value="manager">หัวหน้าแผนก</option>
+                <option value="analyst">ผู้วิเคราะห์ข้อมูล</option>
+              </select>
+            </div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>ชื่อ-นามสกุล</th>
-                  <th>รหัสพนักงาน / Username</th>
+                  <th>รหัสพนักงาน / ชื่อผู้ใช้</th>
                   <th>บทบาท</th>
                   <th>แผนก</th>
-                  <th>สถานะ</th>
+                  <th>สถานะบัญชี</th>
+                  <th>จัดการ</th>
                 </tr>
               </thead>
               <tbody id="users-body"></tbody>
@@ -231,29 +422,143 @@
         </div>
       </section>
 
-      <!-- Tab 4: System Status & Audit Logs -->
-      <section id="tab-system" class="tab-panel">
+      <!-- แท็บสำรองและกู้คืนข้อมูล -->
+      <section id="tab-backup" class="tab-panel">
         <header class="page-header">
           <div>
-            <h2>สถานะระบบ & Audit Logs</h2>
-            <p class="muted">ตรวจสอบความพร้อมของฐานข้อมูลและประวัติการแก้ไขย้อนหลัง</p>
+            <h2>สำรองและกู้คืนข้อมูลระบบ</h2>
+            <p class="muted">สร้างจุดสำรองข้อมูลทุกตาราง ดาวน์โหลดเก็บไว้ในเครื่องคอมพิวเตอร์ และกู้คืนข้อมูลย้อนหลัง</p>
           </div>
-          <button id="refresh-system-btn" class="btn btn-primary">รีเฟรช</button>
+          <div class="filters">
+            <span class="live-pill">
+              <span class="live-dot"></span>
+              <span id="backup-live-text">สำรองอัตโนมัติรายวันเปิดใช้งาน</span>
+            </span>
+          </div>
         </header>
 
-        <div class="stats-grid" id="system-stats"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. สร้างจุดสำรองข้อมูลใหม่ทันที (เฉพาะผู้ดูแลระบบ)</h3>
+            <p class="muted text-sm">ระบบจะบันทึกข้อมูลแผนก ผู้ใช้งาน ตัวชี้วัด เป้าหมาย ผลงานจริง และแผนแก้ไขทั้งหมดไว้บนเซิร์ฟเวอร์</p>
+            <form id="create-backup-form" class="stack mt-sm">
+              <input type="text" id="backup-note" placeholder="หมายเหตุการสำรองข้อมูล เช่น ก่อนปรับเป้าหมายประจำปี" />
+              <button type="submit" class="btn btn-primary">สำรองข้อมูลตอนนี้</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>2. กู้คืนข้อมูลจากไฟล์ในเครื่อง (.json)</h3>
+            <p class="muted text-sm">นำไฟล์สำรองข้อมูลที่เคยดาวน์โหลดเก็บไว้ในเครื่องคอมพิวเตอร์กลับมาทับข้อมูลปัจจุบัน</p>
+            <form id="upload-restore-form" class="stack mt-sm">
+              <input type="file" id="restore-file-input" accept=".json,.bak" required />
+              <button type="submit" class="btn btn-warning">อัปโหลดและกู้คืนข้อมูล</button>
+            </form>
+          </div>
+        </div>
 
         <div class="card">
-          <h3>Audit Logs ล่าสุด</h3>
+          <div class="card-header-row">
+            <h3>รายการจุดสำรองข้อมูลบนเซิร์ฟเวอร์ (เก็บอัตโนมัติย้อนหลังสูงสุด 14 ชุด)</h3>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>เวลา</th>
+                  <th>วัน-เวลาที่สำรอง</th>
+                  <th>รูปแบบ</th>
+                  <th>หมายเหตุ</th>
+                  <th>สรุปจำนวนข้อมูล</th>
+                  <th>ขนาดไฟล์</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="backups-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- แท็บ 5: สถานะระบบ ตำแหน่งเครื่อง และประวัติใช้งาน -->
+      <section id="tab-system" class="tab-panel">
+        <header class="page-header">
+          <div>
+            <h2>สถานะระบบ ตำแหน่งเครื่อง และประวัติการใช้งาน</h2>
+            <p class="muted">ตรวจสอบข้อมูลเครื่องแม่ข่าย ตำแหน่งพิกัดอุปกรณ์ที่เข้าใช้งาน และประวัติการทำรายการย้อนหลัง</p>
+          </div>
+          <div class="filters">
+            <span id="system-live-status" class="live-pill">
+              <span class="live-dot"></span>
+              <span id="system-live-text">อัปเดตอัตโนมัติ</span>
+            </span>
+            <button id="export-audit-csv-btn" class="btn btn-ghost">ส่งออกประวัติ CSV</button>
+          </div>
+        </header>
+
+        <div class="system-overview-grid">
+          <div class="card no-mb">
+            <h3>ข้อมูลและที่ตั้งเครื่องเซิร์ฟเวอร์</h3>
+            <div id="system-health-list" class="kv-list"></div>
+          </div>
+
+          <div class="card no-mb">
+            <h3>สรุปปริมาณข้อมูลในฐานข้อมูล</h3>
+            <div id="system-stats" class="mini-stats-grid"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>ตำแหน่งเครื่องและอุปกรณ์ที่เข้าใช้งานระบบ</h3>
+              <p class="muted text-sm">แสดงสถานะออนไลน์ เครือข่าย IP ระบบปฏิบัติการ และพิกัดตำแหน่งของแต่ละเครื่อง</p>
+            </div>
+            <div class="filters">
+              <input type="text" id="my-location-note" placeholder="ระบุจุดตั้งเครื่องนี้ เช่น ชั้น 3 ห้องไอที" class="input-sm" />
+              <button type="button" id="locate-my-device-btn" class="btn btn-primary btn-sm">ระบุพิกัดเครื่องนี้ (GPS)</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ผู้ใช้งาน</th>
+                  <th>สถานะ</th>
+                  <th>อุปกรณ์ / เบราว์เซอร์</th>
+                  <th>หมายเลข IP / เขตเวลา</th>
+                  <th>จุดติดตั้งและพิกัดตำแหน่ง</th>
+                  <th>เชื่อมต่อล่าสุด</th>
+                </tr>
+              </thead>
+              <tbody id="devices-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3>ประวัติการทำรายการล่าสุด</h3>
+            <div class="filters">
+              <input type="text" id="search-audit-input" placeholder="ค้นหาผู้ทำรายการ หรือรายการ..." class="input-sm" />
+              <select id="filter-audit-entity" class="input-sm">
+                <option value="">ทุกหมวดหมู่</option>
+                <option value="user">ผู้ใช้งาน</option>
+                <option value="kpi">ตัวชี้วัด</option>
+                <option value="kpi_actual">ข้อมูลผลงานจริง</option>
+                <option value="action_plan">แผนแก้ไข</option>
+                <option value="system">ระบบและสำรองข้อมูล</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>วัน-เวลา</th>
                   <th>ผู้ดำเนินการ</th>
-                  <th>การกระทำ</th>
-                  <th>ประเภท</th>
-                  <th>รายละเอียด</th>
+                  <th>รายการที่ทำ</th>
+                  <th>หมวดหมู่</th>
+                  <th>รายละเอียดการเปลี่ยนแปลง</th>
                 </tr>
               </thead>
               <tbody id="audit-body"></tbody>
@@ -264,6 +569,140 @@
     </main>
   </div>
 
-  <script src="/app.js"></script>
+  <!-- หน้าต่างย่อย 1: แนวโน้มย้อนหลัง -->
+  <div id="history-modal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="history-modal-title">แนวโน้มตัวชี้วัดย้อนหลัง</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="history-modal">ปิดหน้าต่าง</button>
+      </div>
+      <div id="history-chart" class="trend-chart"></div>
+      <div class="table-wrap mt-sm">
+        <table>
+          <thead>
+            <tr>
+              <th>รอบเวลา</th>
+              <th>เป้าหมาย</th>
+              <th>ผลงานจริง</th>
+              <th>แหล่งที่มา</th>
+              <th>เวลาที่บันทึก</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าต่างย่อย 2: แก้ไขตัวชี้วัด -->
+  <div id="edit-kpi-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="edit-kpi-title">แก้ไขตัวชี้วัด</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="edit-kpi-modal">ปิดหน้าต่าง</button>
+      </div>
+      <form id="edit-kpi-form" class="stack">
+        <input type="hidden" id="edit-kpi-id" />
+        <label>ชื่อตัวชี้วัด
+          <input type="text" id="edit-kpi-name" required />
+        </label>
+        <div class="row">
+          <label class="field-inline">หน่วย
+            <input type="text" id="edit-kpi-unit" required />
+          </label>
+          <label class="field-inline">น้ำหนักความสำคัญ
+            <input type="number" id="edit-kpi-weight" step="0.5" min="0" required />
+          </label>
+        </div>
+        <div class="row">
+          <label class="field-inline">ทิศทางค่าที่ต้องการ
+            <select id="edit-kpi-direction">
+              <option value="higher_is_better">ค่ายิ่งมากยิ่งดี</option>
+              <option value="lower_is_better">ค่ายิ่งน้อยยิ่งดี</option>
+            </select>
+          </label>
+          <label class="field-inline">ความถี่การวัดผล
+            <select id="edit-kpi-frequency">
+              <option value="monthly">รายเดือน</option>
+              <option value="quarterly">รายไตรมาส</option>
+              <option value="yearly">รายปี</option>
+              <option value="daily">รายวัน</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field-inline">เกณฑ์ผ่านเป้า / สีเขียว (%)
+            <input type="number" id="edit-kpi-green" step="1" required />
+          </label>
+          <label class="field-inline">เกณฑ์เฝ้าระวัง / สีเหลือง (%)
+            <input type="number" id="edit-kpi-amber" step="1" required />
+          </label>
+        </div>
+        <label>แผนกที่รับผิดชอบ
+          <select id="edit-kpi-dept"></select>
+        </label>
+        <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- หน้าต่างย่อย 3: แก้ไขผู้ใช้งาน -->
+  <div id="edit-user-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="edit-user-title">แก้ไขข้อมูลและสิทธิ์ผู้ใช้งาน</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="edit-user-modal">ปิดหน้าต่าง</button>
+      </div>
+      <form id="edit-user-form" class="stack">
+        <input type="hidden" id="edit-user-id" />
+        <label>ชื่อ-นามสกุล
+          <input type="text" id="edit-user-fullname" required />
+        </label>
+        <label>บทบาทผู้ใช้งาน
+          <select id="edit-user-role">
+            <option value="analyst">ผู้วิเคราะห์ข้อมูล</option>
+            <option value="manager">หัวหน้าแผนก</option>
+            <option value="executive">ผู้บริหาร</option>
+            <option value="admin">ผู้ดูแลระบบ</option>
+          </select>
+        </label>
+        <label>แผนกสังกัด
+          <select id="edit-user-dept"></select>
+        </label>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูลผู้ใช้</button>
+      </form>
+
+      <hr class="divider" />
+
+      <form id="admin-reset-pw-form" class="stack">
+        <h4>ตั้งรหัสผ่านใหม่ให้ผู้ใช้งานนี้</h4>
+        <div class="row">
+          <input type="password" id="admin-new-pw" placeholder="รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)" minlength="8" required />
+          <button type="submit" class="btn btn-warning">รีเซ็ตรหัสผ่าน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- หน้าต่างย่อย 4: เปลี่ยนรหัสผ่านส่วนตัว -->
+  <div id="change-pw-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>เปลี่ยนรหัสผ่านของฉัน</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="change-pw-modal">ปิดหน้าต่าง</button>
+      </div>
+      <form id="change-pw-form" class="stack">
+        <label>รหัสผ่านปัจจุบัน
+          <input type="password" id="own-current-pw" required />
+        </label>
+        <label>รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)
+          <input type="password" id="own-new-pw" minlength="8" required />
+        </label>
+        <button type="submit" class="btn btn-primary">ยืนยันการเปลี่ยนรหัสผ่าน</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/app.js?v=20261203g"></script>
 </body>
 </html>

@@ -1,22 +1,23 @@
--- Sample Seed Data for OptiBoard
--- Password for demo users is: Password123! (bcrypt hash generated via bcryptjs)
+-- ข้อมูลตัวอย่างเริ่มต้นสำหรับ OptiBoard
+-- รหัสผ่านของผู้ใช้ตัวอย่างทั้งหมดคือ: Password123!
 
 INSERT INTO departments (id, code, name, parent_id)
 VALUES
-  ('11111111-1111-1111-1111-111111111111', 'CORP', 'Corporate Executive', NULL),
-  ('22222222-2222-2222-2222-222222222222', 'SALES', 'Sales & Revenue', '11111111-1111-1111-1111-111111111111'),
-  ('33333333-3333-3333-3333-333333333333', 'OPS', 'Operations & Delivery', '11111111-1111-1111-1111-111111111111'),
-  ('44444444-4444-4444-4444-444444444444', 'FIN', 'Finance', '11111111-1111-1111-1111-111111111111')
+  ('11111111-1111-1111-1111-111111111111', 'CORP', 'ฝ่ายบริหารองค์กร', NULL),
+  ('22222222-2222-2222-2222-222222222222', 'SALES', 'ฝ่ายขายและรายได้', '11111111-1111-1111-1111-111111111111'),
+  ('33333333-3333-3333-3333-333333333333', 'OPS', 'ฝ่ายปฏิบัติการและจัดส่ง', '11111111-1111-1111-1111-111111111111'),
+  ('44444444-4444-4444-4444-444444444444', 'FIN', 'ฝ่ายการเงินและบัญชี', '11111111-1111-1111-1111-111111111111'),
+  ('55555555-5555-5555-5555-555555555555', 'IT', 'ฝ่ายเทคโนโลยีสารสนเทศ (IT)', '11111111-1111-1111-1111-111111111111')
 ON CONFLICT (code) DO NOTHING;
 
--- Demo users (password: Password123!)
+-- ผู้ใช้งานตัวอย่าง (รหัสผ่าน: Password123!)
 INSERT INTO users (id, username, password_hash, full_name, role, department_id)
 VALUES
   (
     'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1',
     'EMP001',
     '$2a$10$KftyT3R09cQe/nFCDl41IOFffLYDX1u4A2oBpsW.tHzrS6Hp0u1Ka',
-    'Somchai Executive',
+    'สมชาย วงศ์บริหาร',
     'executive',
     '11111111-1111-1111-1111-111111111111'
   ),
@@ -24,7 +25,7 @@ VALUES
     'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2',
     'EMP002',
     '$2a$10$KftyT3R09cQe/nFCDl41IOFffLYDX1u4A2oBpsW.tHzrS6Hp0u1Ka',
-    'Naree Sales Lead',
+    'นารี พัฒนาการขาย',
     'manager',
     '22222222-2222-2222-2222-222222222222'
   ),
@@ -32,21 +33,21 @@ VALUES
     'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3',
     'EMP003',
     '$2a$10$KftyT3R09cQe/nFCDl41IOFffLYDX1u4A2oBpsW.tHzrS6Hp0u1Ka',
-    'Kittipong Data Analyst',
+    'กิตติพงศ์ วิเคราะห์ข้อมูล',
     'analyst',
     '11111111-1111-1111-1111-111111111111'
   )
 ON CONFLICT (username) DO NOTHING;
 
--- Sample KPIs
+-- ตัวชี้วัด (KPI) ตัวอย่าง
 INSERT INTO kpis (id, code, name, description, unit, direction, frequency, weight, green_threshold, amber_threshold, department_id, owner_id)
 VALUES
   (
     'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1',
     'REV-MRR',
-    'Monthly Recurring Revenue',
-    'Total monthly recurring revenue across all active subscriptions',
-    'THB',
+    'รายได้ประจำรายเดือน',
+    'รายได้ต่อเนื่องรายเดือนจากสัญญาบริการที่เปิดใช้งานทั้งหมด',
+    'บาท',
     'higher_is_better',
     'monthly',
     3.00,
@@ -58,8 +59,8 @@ VALUES
   (
     'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2',
     'CUST-CHURN',
-    'Customer Churn Rate',
-    'Percentage of customers cancelling within the month',
+    'อัตราการยกเลิกสัญญาของลูกค้า',
+    'สัดส่วนลูกค้าที่ยกเลิกบริการในแต่ละเดือน (ยิ่งน้อยยิ่งดี)',
     '%',
     'lower_is_better',
     'monthly',
@@ -72,8 +73,8 @@ VALUES
   (
     'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3',
     'OPS-SLA',
-    'On-Time Delivery SLA',
-    'Percentage of orders delivered within SLA target',
+    'อัตราจัดส่งสินค้าตรงเวลาตามเกณฑ์',
+    'สัดส่วนคำสั่งซื้อที่จัดส่งถึงลูกค้าทันตามกำหนดเวลา',
     '%',
     'higher_is_better',
     'monthly',
@@ -86,8 +87,8 @@ VALUES
   (
     'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4',
     'FIN-MARGIN',
-    'Net Profit Margin',
-    'Net profit as a percentage of total revenue',
+    'อัตรากำไรสุทธิ',
+    'สัดส่วนกำไรสุทธิเทียบกับรายได้รวมทั้งหมดของบริษัท',
     '%',
     'higher_is_better',
     'monthly',
@@ -96,10 +97,24 @@ VALUES
     85.00,
     '44444444-4444-4444-4444-444444444444',
     'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'
+  ),
+  (
+    'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb5',
+    'IT-UPTIME',
+    'ความพร้อมใช้งานของระบบสารสนเทศ',
+    'สัดส่วนเวลาที่ระบบเครือข่ายและเซิร์ฟเวอร์หลักทำงานได้ปกติ',
+    '%',
+    'higher_is_better',
+    'monthly',
+    2.00,
+    100.00,
+    98.00,
+    '55555555-5555-5555-5555-555555555555',
+    'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'
   )
 ON CONFLICT (code) DO NOTHING;
 
--- Sample Targets for 2026-10, 2026-11, 2026-12
+-- ค่าเป้าหมายตัวอย่าง รอบ 2026-10 ถึง 2026-12
 INSERT INTO kpi_targets (kpi_id, period_key, target_value, created_by)
 VALUES
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-10', 5000000, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'),
@@ -109,17 +124,19 @@ VALUES
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-11', 2.5, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'),
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-12', 2.0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'),
   ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3', '2026-12', 98.0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4', '2026-12', 22.0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1')
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4', '2026-12', 22.0, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb5', '2026-12', 99.9, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1')
 ON CONFLICT (kpi_id, period_key) DO NOTHING;
 
--- Sample Actuals
+-- ค่าผลงานจริงตัวอย่าง
 INSERT INTO kpi_actuals (kpi_id, period_key, actual_value, source, note, created_by)
 VALUES
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-10', 5120000, 'erp_sync', 'Strong Q4 start', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-11', 4980000, 'erp_sync', 'Slight dip in enterprise renewals', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-12', 5610000, 'erp_sync', 'Year-end enterprise deals closed', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-10', 2.2, 'crm_sync', 'Within target', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-11', 2.9, 'crm_sync', 'SMB churn spike', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-12', 2.4, 'crm_sync', 'Improving after retention campaign', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3', '2026-12', 94.5, 'ops_db', 'Holiday shipping congestion', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
-  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4', '2026-12', 23.4, 'erp_sync', 'Cost optimization impact', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3');
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-10', 5120000, 'erp_sync', 'ยอดต้นไตรมาส 4 เติบโตตามเป้า', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-11', 4980000, 'erp_sync', 'ชะลอตัวจากการเลื่อนต่อสัญญาองค์กร', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1', '2026-12', 5610000, 'erp_sync', 'ปิดดีลลูกค้ารายใหญ่ช่วงสิ้นปีสำเร็จ', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-10', 2.2, 'crm_sync', 'อยู่ในเกณฑ์ปกติ', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-11', 2.9, 'crm_sync', 'ลูกค้ารายย่อยยกเลิกเพิ่มขึ้น', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2', '2026-12', 2.4, 'crm_sync', 'ดีขึ้นหลังจัดแคมเปญดูแลลูกค้า', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3', '2026-12', 94.5, 'ops_db', 'ขนส่งหนาแน่นช่วงเทศกาลปลายปี', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb4', '2026-12', 23.4, 'erp_sync', 'ควบคุมต้นทุนการดำเนินงานได้ดีขึ้น', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3'),
+  ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb5', '2026-12', 99.95, 'ops_db', 'ระบบเซิร์ฟเวอร์ทำงานเสถียรตามเป้าหมาย', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3');
