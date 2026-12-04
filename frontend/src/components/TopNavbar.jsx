@@ -1,4 +1,13 @@
 import { ROLE_TH } from '../utils/formatters.js';
+import {
+  BrandMark,
+  IconClipboard,
+  IconDashboard,
+  IconLogout,
+  IconMoon,
+  IconSun,
+  IconTrophy,
+} from './Icons.jsx';
 
 export default function TopNavbar({
   user,
@@ -6,16 +15,20 @@ export default function TopNavbar({
   onChangeView,
   period,
   onChangePeriod,
+  theme,
+  onToggleTheme,
   onLogout,
 }) {
   const roleLabel = ROLE_TH[user?.role] || user?.role || '';
-  const canAccessAdmin = user && ['admin', 'executive'].includes(user.role);
+  const initials = (user?.fullName || user?.username || 'U').trim().slice(0, 2).toUpperCase();
 
   return (
     <header className="portal-topbar">
       <div className="topbar-inner">
         <div className="portal-logo">
-          <span className="portal-logo-mark">O</span>
+          <span className="portal-logo-mark">
+            <BrandMark />
+          </span>
           <div>
             <strong>OptiBoard</strong>
             <span>ระบบติดตามเป้าหมายองค์กร</span>
@@ -28,46 +41,64 @@ export default function TopNavbar({
             className={`p-tab ${activeView === 'dashboard' ? 'active' : ''}`}
             onClick={() => onChangeView('dashboard')}
           >
-            ภาพรวมเป้าหมาย
+            <IconDashboard />
+            <span>ภาพรวมเป้าหมาย</span>
           </button>
           <button
             type="button"
             className={`p-tab ${activeView === 'departments' ? 'active' : ''}`}
             onClick={() => onChangeView('departments')}
           >
-            เปรียบเทียบรายฝ่าย
+            <IconTrophy />
+            <span>เปรียบเทียบรายฝ่าย</span>
           </button>
           <button
             type="button"
             className={`p-tab ${activeView === 'workspace' ? 'active' : ''}`}
             onClick={() => onChangeView('workspace')}
           >
-            ส่งผลงาน / แผนแก้ไข
+            <IconClipboard />
+            <span>ส่งผลงาน / แผนแก้ไข</span>
           </button>
         </nav>
 
         <div className="topbar-right">
-          <div className="period-picker">
+          <label className="period-picker">
             <span>รอบเดือน</span>
             <input
               type="month"
               value={period}
               onChange={(e) => onChangePeriod(e.target.value)}
+              aria-label="เลือกรอบเดือน"
             />
-          </div>
+          </label>
 
-          {canAccessAdmin && (
-            <a href="/admin/" className="p-btn p-btn-outline">
-              จัดการหลังบ้าน
-            </a>
-          )}
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onToggleTheme}
+            title={theme === 'dark' ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'}
+            aria-label={theme === 'dark' ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด'}
+          >
+            {theme === 'dark' ? <IconSun /> : <IconMoon />}
+          </button>
 
           <div className="user-chip">
-            <span>
-              {user?.fullName} ({roleLabel})
+            <span className="user-avatar" aria-hidden="true">
+              {initials}
             </span>
-            <button type="button" onClick={onLogout} className="logout-link">
-              ออก
+            <div className="user-meta">
+              <strong>{user?.fullName}</strong>
+              <span>{roleLabel}</span>
+            </div>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="logout-btn"
+              title="ออกจากระบบ"
+              aria-label="ออกจากระบบ"
+            >
+              <IconLogout />
             </button>
           </div>
         </div>

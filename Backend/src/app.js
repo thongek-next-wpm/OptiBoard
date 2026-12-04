@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -14,10 +13,6 @@ import { adminRouter } from './modules/admin/admin.routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const adminPublicDir = path.join(__dirname, '..', 'public');
-const frontendDistDir = path.join(__dirname, '..', '..', 'frontend', 'dist');
-const frontendDir = fs.existsSync(frontendDistDir)
-  ? frontendDistDir
-  : path.join(__dirname, '..', '..', 'frontend');
 
 const noCacheStaticOptions = {
   etag: false,
@@ -36,7 +31,7 @@ export function createApp() {
   app.use(cors({ origin: env.CORS_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '10mb' }));
   app.use('/admin', express.static(adminPublicDir, noCacheStaticOptions));
-  app.use('/', express.static(frontendDir, noCacheStaticOptions));
+  app.use('/', express.static(adminPublicDir, noCacheStaticOptions));
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok', service: 'optiboard-backend', timestamp: new Date().toISOString() });

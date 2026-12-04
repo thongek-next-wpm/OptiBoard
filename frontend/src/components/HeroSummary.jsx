@@ -13,12 +13,12 @@ export default function HeroSummary({
     ? circumference - (clamped / 100) * circumference
     : circumference;
   const strokeColor = !hasScore
-    ? '#cbd5e1'
+    ? 'var(--p-neutral-border)'
     : score >= 95
-      ? 'var(--p-green)'
+      ? 'var(--p-green-bright)'
       : score >= 80
-        ? 'var(--p-amber)'
-        : 'var(--p-red)';
+        ? 'var(--p-amber-bright)'
+        : 'var(--p-red-bright)';
 
   const counts = summary?.statusCounts || { green: 0, amber: 0, red: 0, no_data: 0 };
   const total = summary?.totalKpis ?? 0;
@@ -36,10 +36,12 @@ export default function HeroSummary({
     }
   }
 
+  const pctOfTotal = (val) => (total > 0 ? `${Math.round((val / total) * 100)}%` : '0%');
+
   return (
     <div className="hero-summary-card">
       <div className="donut-box">
-        <svg viewBox="0 0 120 120" className="donut-svg">
+        <svg viewBox="0 0 120 120" className="donut-svg" aria-hidden="true">
           <circle cx="60" cy="60" r="50" className="donut-bg" />
           <circle
             cx="60"
@@ -53,47 +55,81 @@ export default function HeroSummary({
           />
         </svg>
         <div className="donut-center">
-          <strong>{hasScore ? `${score}%` : '-'}</strong>
+          <strong className="tabular">{hasScore ? `${score}%` : '-'}</strong>
           <span>คะแนนรวม</span>
         </div>
       </div>
 
       <div className="hero-summary-info">
-        <div className="live-sync-tag">
-          <span className="sync-dot" />
-          <span>{lastSyncedText || 'ซิงก์ข้อมูลล่าสุดอัตโนมัติ'}</span>
+        <div className="hero-top-meta">
+          <div className="live-sync-tag">
+            <span className="sync-dot" />
+            <span>{lastSyncedText || 'ซิงก์ข้อมูลล่าสุดอัตโนมัติ'}</span>
+          </div>
         </div>
+
         <h1>ภาพรวมเป้าหมายองค์กร รอบเดือน {period}</h1>
         <p className="hero-desc">{plainDesc}</p>
 
-        <div className="status-pills">
+        <div className="status-filter-grid" role="group" aria-label="กรองตามสถานะตัวชี้วัด">
           <button
             type="button"
-            className={`s-pill ${statusFilter === 'all' ? 'active' : ''}`}
+            className={`stat-filter-card ${statusFilter === 'all' ? 'active' : ''}`}
             onClick={() => onChangeStatusFilter('all')}
           >
-            ทั้งหมด <strong>{total}</strong>
+            <span className="stat-filter-label">
+              <i className="stat-dot all" />
+              ทั้งหมด
+            </span>
+            <div className="stat-filter-value">
+              <strong className="tabular">{total}</strong>
+              <span>รายการ</span>
+            </div>
           </button>
+
           <button
             type="button"
-            className={`s-pill s-pill-green ${statusFilter === 'green' ? 'active' : ''}`}
+            className={`stat-filter-card tone-green ${statusFilter === 'green' ? 'active' : ''}`}
             onClick={() => onChangeStatusFilter('green')}
           >
-            ผ่านเป้าหมาย <strong>{counts.green}</strong>
+            <span className="stat-filter-label">
+              <i className="stat-dot green" />
+              ผ่านเป้าหมาย
+            </span>
+            <div className="stat-filter-value">
+              <strong className="tabular">{counts.green}</strong>
+              <span className="tabular">({pctOfTotal(counts.green)})</span>
+            </div>
           </button>
+
           <button
             type="button"
-            className={`s-pill s-pill-amber ${statusFilter === 'amber' ? 'active' : ''}`}
+            className={`stat-filter-card tone-amber ${statusFilter === 'amber' ? 'active' : ''}`}
             onClick={() => onChangeStatusFilter('amber')}
           >
-            ต้องเฝ้าระวัง <strong>{counts.amber}</strong>
+            <span className="stat-filter-label">
+              <i className="stat-dot amber" />
+              ต้องเฝ้าระวัง
+            </span>
+            <div className="stat-filter-value">
+              <strong className="tabular">{counts.amber}</strong>
+              <span className="tabular">({pctOfTotal(counts.amber)})</span>
+            </div>
           </button>
+
           <button
             type="button"
-            className={`s-pill s-pill-red ${statusFilter === 'red' ? 'active' : ''}`}
+            className={`stat-filter-card tone-red ${statusFilter === 'red' ? 'active' : ''}`}
             onClick={() => onChangeStatusFilter('red')}
           >
-            ต่ำกว่าเกณฑ์ <strong>{counts.red}</strong>
+            <span className="stat-filter-label">
+              <i className="stat-dot red" />
+              ต่ำกว่าเกณฑ์
+            </span>
+            <div className="stat-filter-value">
+              <strong className="tabular">{counts.red}</strong>
+              <span className="tabular">({pctOfTotal(counts.red)})</span>
+            </div>
           </button>
         </div>
       </div>

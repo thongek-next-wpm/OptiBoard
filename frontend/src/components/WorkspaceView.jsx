@@ -20,6 +20,7 @@ export default function WorkspaceView({
   const [planDue, setPlanDue] = useState('');
   const [planTitle, setPlanTitle] = useState('');
   const [planDetail, setPlanDetail] = useState('');
+  const [planFilter, setPlanFilter] = useState('all');
 
   useEffect(() => {
     setActualPeriod(defaultPeriod);
@@ -89,8 +90,12 @@ export default function WorkspaceView({
     }
   }
 
+  const visiblePlans = (actionPlans || []).filter(
+    (ap) => planFilter === 'all' || ap.status === planFilter
+  );
+
   return (
-    <section className="portal-view active">
+    <section className="portal-view">
       <div className="workspace-grid">
         <div className="white-panel">
           <h2>อัปเดตตัวเลขผลงานจริงประจำรอบ</h2>
@@ -98,7 +103,7 @@ export default function WorkspaceView({
             สำหรับหัวหน้าแผนกและผู้รับผิดชอบตัวชี้วัด ส่งค่าผลงานล่าสุดเข้าสู่กระดาน
           </p>
           <form onSubmit={handleSubmitActual} className="form-stack">
-            <label>
+            <label className="field-label">
               เลือกตัวชี้วัดที่ต้องการอัปเดต
               <select
                 value={selectedKpiId}
@@ -113,7 +118,7 @@ export default function WorkspaceView({
               </select>
             </label>
             <div className="two-col">
-              <label>
+              <label className="field-label">
                 รอบเดือน
                 <input
                   type="month"
@@ -122,7 +127,7 @@ export default function WorkspaceView({
                   required
                 />
               </label>
-              <label>
+              <label className="field-label">
                 ค่าผลงานที่ทำได้จริง
                 <input
                   type="number"
@@ -134,7 +139,7 @@ export default function WorkspaceView({
                 />
               </label>
             </div>
-            <label>
+            <label className="field-label">
               คำอธิบายสั้น ๆ ประกอบตัวเลข (เพื่อให้ผู้บริหารเข้าใจบริบท)
               <input
                 type="text"
@@ -156,7 +161,7 @@ export default function WorkspaceView({
               ระบุสาเหตุและแนวทางแก้ไขเพื่อให้ทีมงานและผู้บริหารติดตามร่วมกัน
             </p>
             <form onSubmit={handleSubmitPlan} className="form-stack">
-              <label>
+              <label className="field-label">
                 ตัวชี้วัดที่ต้องการวางแผนแก้ไข
                 <select
                   value={planKpiId}
@@ -171,7 +176,7 @@ export default function WorkspaceView({
                 </select>
               </label>
               <div className="two-col">
-                <label>
+                <label className="field-label">
                   รอบเดือน
                   <input
                     type="month"
@@ -180,7 +185,7 @@ export default function WorkspaceView({
                     required
                   />
                 </label>
-                <label>
+                <label className="field-label">
                   วันที่คาดว่าจะแก้ไขสำเร็จ
                   <input
                     type="date"
@@ -189,7 +194,7 @@ export default function WorkspaceView({
                   />
                 </label>
               </div>
-              <label>
+              <label className="field-label">
                 ประเด็นปัญหาที่พบ
                 <input
                   type="text"
@@ -199,7 +204,7 @@ export default function WorkspaceView({
                   required
                 />
               </label>
-              <label>
+              <label className="field-label">
                 แนวทางที่จะดำเนินการแก้ไข
                 <textarea
                   rows={3}
@@ -217,19 +222,37 @@ export default function WorkspaceView({
         )}
       </div>
 
-      <div className="white-panel mt-lg">
-        <h2>กระดานติดตามแผนการแก้ไขทั้งหมด</h2>
-        <p className="panel-sub">
-          แสดงความคืบหน้าของงานที่กำลังเร่งปรับปรุงให้กลับมาผ่านเป้าหมาย
-        </p>
+      <div className="white-panel">
+        <div className="section-heading" style={{ marginBottom: '16px' }}>
+          <div>
+            <h2>กระดานติดตามแผนการแก้ไขทั้งหมด</h2>
+            <p>แสดงความคืบหน้าของงานที่กำลังเร่งปรับปรุงให้กลับมาผ่านเป้าหมาย</p>
+          </div>
 
-        {!actionPlans || actionPlans.length === 0 ? (
-          <p className="sub-caption" style={{ margin: 0 }}>
-            ยังไม่มีรายการแผนแก้ไขในขณะนี้
-          </p>
+          <div className="view-toggle" role="group" aria-label="กรองสถานะแผนแก้ไข">
+            {[
+              { id: 'all', label: 'ทั้งหมด' },
+              { id: 'open', label: 'รอดำเนินการ' },
+              { id: 'in_progress', label: 'กำลังเร่งแก้ไข' },
+              { id: 'resolved', label: 'แก้ไขแล้ว' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                className={planFilter === tab.id ? 'active' : ''}
+                onClick={() => setPlanFilter(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {visiblePlans.length === 0 ? (
+          <p className="sub-caption">ยังไม่มีรายการแผนแก้ไขในหมวดหมู่นี้</p>
         ) : (
           <div className="plans-cards-grid">
-            {actionPlans.map((ap) => {
+            {visiblePlans.map((ap) => {
               const chipCls =
                 ap.status === 'resolved'
                   ? 'chip-green'
@@ -239,14 +262,7 @@ export default function WorkspaceView({
 
               return (
                 <div key={ap.id} className="plan-card">
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '8px',
-                    }}
-                  >
+                  <div className="plan-card-head">
                     <span className="dept-mini-tag">
                       {ap.kpiName} ({ap.periodKey})
                     </span>
@@ -254,28 +270,17 @@ export default function WorkspaceView({
                       {PLAN_TH[ap.status] || ap.status}
                     </span>
                   </div>
-                  <strong>{ap.title}</strong>
-                  <p className="sub-caption" style={{ margin: 0, fontSize: '0.86rem' }}>
-                    แนวทางแก้ไข: {ap.actionPlan}
-                  </p>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginTop: '6px',
-                      fontSize: '0.8rem',
-                      color: 'var(--p-muted)',
-                    }}
-                  >
+                  <h3>{ap.title}</h3>
+                  <p>แนวทางแก้ไข: {ap.actionPlan}</p>
+                  <div className="plan-card-foot">
                     <span>ผู้รับผิดชอบ: {ap.ownerName || '-'}</span>
                     {canManagePlans && ap.status !== 'resolved' && (
                       <button
                         type="button"
-                        className="p-btn p-btn-outline"
+                        className="p-btn p-btn-outline p-btn-sm"
                         onClick={() => handleResolvePlan(ap.id)}
                       >
-                        ทำเครื่องหมายว่าแก้ไขสำเร็จ
+                        ทำเครื่องหมายแก้ไขสำเร็จ
                       </button>
                     )}
                   </div>

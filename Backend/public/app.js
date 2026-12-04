@@ -244,7 +244,7 @@ async function initSession() {
   $('#app-view').hidden = false;
   const roleLabel = ROLE_LABELS[state.user.role] || state.user.role;
   $('#user-badge').textContent = `${state.user.fullName} (${state.user.username} • ${roleLabel})`;
-  switchTab('overview');
+  switchTab('kpis');
 
   try {
     await sendHeartbeat();
@@ -1534,5 +1534,21 @@ $('#admin-reset-pw-form').addEventListener('submit', async (e) => {
     showToast(err.message, true);
   }
 });
+
+const savedAdminTheme = localStorage.getItem('optiboard_admin_theme');
+document.documentElement.setAttribute(
+  'data-theme',
+  savedAdminTheme === 'light' || savedAdminTheme === 'dark' ? savedAdminTheme : 'dark'
+);
+
+const adminThemeBtn = $('#admin-theme-toggle');
+if (adminThemeBtn) {
+  adminThemeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('optiboard_admin_theme', next);
+  });
+}
 
 initSession();

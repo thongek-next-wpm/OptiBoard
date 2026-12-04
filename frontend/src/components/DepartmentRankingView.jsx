@@ -4,7 +4,7 @@ export default function DepartmentRankingView({ departments }) {
   );
 
   return (
-    <section className="portal-view active">
+    <section className="portal-view">
       <div className="section-heading">
         <div>
           <h2>เปรียบเทียบความสำเร็จแยกตามฝ่าย</h2>
@@ -13,37 +13,47 @@ export default function DepartmentRankingView({ departments }) {
       </div>
 
       {sorted.length === 0 ? (
-        <p className="sub-caption">ยังไม่มีข้อมูลคะแนนรายฝ่าย</p>
+        <div className="white-panel empty-state">
+          <h3>ยังไม่มีข้อมูลคะแนนรายฝ่าย</h3>
+          <p className="sub-caption">เมื่อมีการบันทึกตัวชี้วัด ระบบจะจัดอันดับให้อัตโนมัติ</p>
+        </div>
       ) : (
         <div className="ranking-stack">
           {sorted.map((d, idx) => {
             const score = d.score ?? 0;
             const clamped = Math.min(Math.max(score, 0), 100);
             const barCls =
-              score >= 95 ? 'bg-green' : score >= 80 ? 'bg-amber' : 'bg-red';
+              d.score === null || d.score === undefined
+                ? 'bg-neutral'
+                : score >= 95
+                  ? 'bg-green'
+                  : score >= 80
+                    ? 'bg-amber'
+                    : 'bg-red';
+            const rankClass =
+              idx === 0 ? 'top-1' : idx === 1 ? 'top-2' : idx === 2 ? 'top-3' : '';
 
             return (
               <div key={d.departmentId || d.departmentName} className="rank-card">
-                <div className="rank-num">#{idx + 1}</div>
+                <div className={`rank-badge tabular ${rankClass}`}>#{idx + 1}</div>
                 <div>
-                  <strong>{d.departmentName}</strong>
-                  <div className="sub-caption" style={{ margin: 0, fontSize: '0.82rem' }}>
+                  <strong style={{ fontSize: '1rem' }}>{d.departmentName}</strong>
+                  <div className="sub-caption tabular" style={{ fontSize: '0.82rem' }}>
                     ตัวชี้วัดทั้งหมด {d.totalKpis} รายการ
                   </div>
                 </div>
                 <div>
-                  <div className="p-bar-track">
+                  <div className="p-bar-track" style={{ marginBottom: '7px' }}>
                     <div className={`p-bar-fill ${barCls}`} style={{ width: `${clamped}%` }} />
                   </div>
-                  <div className="sub-caption" style={{ margin: 0, fontSize: '0.8rem' }}>
-                    ผ่านเป้า {d.statusCounts.green} • เฝ้าระวัง {d.statusCounts.amber} •
-                    ต่ำกว่าเกณฑ์ {d.statusCounts.red}
+                  <div className="sub-caption tabular" style={{ fontSize: '0.8rem' }}>
+                    ผ่านเป้า <strong className="color-green">{d.statusCounts.green}</strong> •
+                    เฝ้าระวัง <strong className="color-amber">{d.statusCounts.amber}</strong> •
+                    ต่ำกว่าเกณฑ์ <strong className="color-red">{d.statusCounts.red}</strong>
                   </div>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  <strong style={{ fontSize: '1.35rem' }}>
-                    {d.score !== null ? `${d.score}%` : '-'}
-                  </strong>
+                <div className="rank-score tabular">
+                  {d.score !== null && d.score !== undefined ? `${d.score}%` : '-'}
                 </div>
               </div>
             );

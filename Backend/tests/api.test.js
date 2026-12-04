@@ -231,11 +231,11 @@ describe('Backoffice & Executive API Integration', () => {
     assert.ok(devices[0].deviceInfo.includes('Windows 10/11'));
   });
 
-  it('serves distinct React Frontend Portal at / and Backoffice Console at /admin', async () => {
-    const portalRes = await fetch(`${baseUrl}/`);
-    assert.equal(portalRes.status, 200);
-    const portalHtml = await portalRes.text();
-    assert.ok(portalHtml.includes('id="root"'));
+  it('serves Backoffice Console on Backend / and /admin', async () => {
+    const rootRes = await fetch(`${baseUrl}/`);
+    assert.equal(rootRes.status, 200);
+    const rootHtml = await rootRes.text();
+    assert.ok(rootHtml.includes('/admin/app.js'));
 
     const adminRes = await fetch(`${baseUrl}/admin/`);
     assert.equal(adminRes.status, 200);

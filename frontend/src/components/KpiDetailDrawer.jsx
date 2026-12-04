@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
 import { apiRequest } from '../api.js';
-import { explainKpiInPlainThai, fmtNumber } from '../utils/formatters.js';
+import { STATUS_TH, explainKpiInPlainThai, fmtNumber } from '../utils/formatters.js';
 
 export default function KpiDetailDrawer({ card, onClose }) {
   const [historyData, setHistoryData] = useState(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!card) return;
+    if (!card) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [card, onClose]);
+
+  useEffect(() => {
+    if (!card) return undefined;
     let active = true;
     setLoading(true);
     apiRequest(`/api/kpis/${card.id}/history`)
@@ -42,15 +51,20 @@ export default function KpiDetailDrawer({ card, onClose }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="kpi-drawer">
+      <aside className="kpi-drawer" role="dialog" aria-modal="true" aria-label={card.name}>
         <div className="drawer-top">
           <div>
-            <span className="dept-mini-tag">{card.departmentName || 'ส่วนกลาง'}</span>
-            <h2 style={{ marginTop: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span className="dept-mini-tag">{card.departmentName || 'ส่วนกลาง'}</span>
+              <span className={`status-chip chip-${card.status}`}>
+                {STATUS_TH[card.status] || card.status}
+              </span>
+            </div>
+            <h2>
               {card.name} (หน่วย: {card.unit})
             </h2>
           </div>
-          <button type="button" className="p-btn p-btn-ghost" onClick={onClose}>
+          <button type="button" className="p-btn p-btn-ghost p-btn-sm" onClick={onClose}>
             ปิด ✕
           </button>
         </div>
@@ -61,22 +75,26 @@ export default function KpiDetailDrawer({ card, onClose }) {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'baseline',
+              gap: '12px',
             }}
           >
             <div>
               <span className="sub-caption">ผลงานรอบปัจจุบัน</span>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>
-                {fmtNumber(card.actual)} {card.unit}
+              <div className="tabular" style={{ fontSize: '1.65rem', fontWeight: 800 }}>
+                {fmtNumber(card.actual)}{' '}
+                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--p-muted)' }}>
+                  {card.unit}
+                </span>
               </div>
             </div>
             <div style={{ textAlign: 'right' }}>
               <span className="sub-caption">เป้าหมาย</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700 }}>
+              <div className="tabular" style={{ fontSize: '1.1rem', fontWeight: 700 }}>
                 {fmtNumber(card.target)} {card.unit}
               </div>
             </div>
           </div>
-          <div className={`plain-explain ${explain.cls}`} style={{ marginTop: '8px' }}>
+          <div className={`plain-explain ${explain.cls}`} style={{ marginTop: '10px', fontSize: '0.86rem' }}>
             {explain.text}
           </div>
         </div>
@@ -101,11 +119,11 @@ export default function KpiDetailDrawer({ card, onClose }) {
               {history.map((h) => {
                 const th =
                   h.target !== null
-                    ? Math.max(6, Math.round((Number(h.target) / maxVal) * 118))
+                    ? Math.max(6, Math.round((Number(h.target) / maxVal) * 116))
                     : 4;
                 const ah =
                   h.actual !== null
-                    ? Math.max(6, Math.round((Number(h.actual) / maxVal) * 118))
+                    ? Math.max(6, Math.round((Number(h.actual) / maxVal) * 116))
                     : 4;
                 return (
                   <div key={h.periodKey} className="p-chart-col">
@@ -121,7 +139,9 @@ export default function KpiDetailDrawer({ card, onClose }) {
                         title={`ผลงานจริง: ${fmtNumber(h.actual)}`}
                       />
                     </div>
-                    <strong style={{ fontSize: '0.8rem' }}>{h.periodKey}</strong>
+                    <strong className="tabular" style={{ fontSize: '0.78rem' }}>
+                      {h.periodKey}
+                    </strong>
                   </div>
                 );
               })}
@@ -130,7 +150,7 @@ export default function KpiDetailDrawer({ card, onClose }) {
             <h3 className="drawer-sec-title">ตารางข้อมูลรายรอบเดือน</h3>
             <div className="drawer-history-list">
               {[...history].reverse().map((h) => (
-                <div key={h.periodKey} className="hist-row">
+                <div key={h.periodKey} className="hist-row tabular">
                   <strong>รอบ {h.periodKey}</strong>
                   <span>
                     เป้าหมาย: <strong>{fmtNumber(h.target)}</strong> | ผลงานจริง:{' '}
