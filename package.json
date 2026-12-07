@@ -1,0 +1,15 @@
+{
+  "name": "optiboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OptiBoard Executive Dashboard & KPI Tracking System (All-in-One)",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "install:all": "npm --prefix Backend install && npm --prefix frontend install",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix Backend start",
+    "test": "npm --prefix Backend test"
+  }
+}

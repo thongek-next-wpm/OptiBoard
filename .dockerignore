@@ -1,0 +1,11 @@
+.git
+node_modules
+Backend/node_modules
+frontend/node_modules
+frontend/dist
+Backend/*.db
+Backend/*.db-*
+Backend/backups/*.bak
+.env
+Backend/.env
+frontend/.env

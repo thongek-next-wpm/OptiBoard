@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: optiboard-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_CLIENT
+        value: sqlite
+      - key: SQLITE_PATH
+        value: /app/Backend/data/optiboard.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: "*"
