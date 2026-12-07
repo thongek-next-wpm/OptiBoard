@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { apiRequest, setStoredToken } from '../api.js';
+import { isDemoMode } from '../demoApi.js';
 import { BrandMark, IconEye } from './Icons.jsx';
 
 export default function LoginScreen({ onLoginSuccess }) {
@@ -131,6 +132,25 @@ export default function LoginScreen({ onLoginSuccess }) {
             >
               {submitting ? 'กำลังเข้าสู่ระบบ...' : 'เข้าใช้งานกระดานเป้าหมาย'}
             </button>
+
+            {isDemoMode() && (
+              <button
+                type="button"
+                className="p-btn p-btn-block"
+                style={{
+                  background: '#f1f5f9',
+                  color: '#0f172a',
+                  border: '1px solid #cbd5e1',
+                  fontSize: '0.88rem',
+                }}
+                onClick={() => {
+                  setUsername('EMP001');
+                  setPassword('Password123!');
+                }}
+              >
+                กรอกบัญชี Demo อัตโนมัติ (EMP001 / Password123!)
+              </button>
+            )}
 
             {error && (
               <div className="err-banner" role="alert">

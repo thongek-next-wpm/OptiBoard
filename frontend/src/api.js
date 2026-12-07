@@ -1,3 +1,5 @@
+import { demoRequest, isDemoMode } from './demoApi.js';
+
 const TOKEN_KEY = 'optiboard_token';
 
 export function getStoredToken() {
@@ -13,6 +15,10 @@ export function setStoredToken(token) {
 }
 
 export async function apiRequest(path, options = {}, onUnauthorized = null) {
+  if (isDemoMode()) {
+    return demoRequest(path, options);
+  }
+
   const token = getStoredToken();
   const headers = {
     'Content-Type': 'application/json',
